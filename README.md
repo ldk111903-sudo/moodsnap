@@ -24,7 +24,7 @@ SNS에 사진을 게시할 때 사진의 분위기에 어울리는 문구(캡션
         │
         ▼
 [4단계: 가드레일 및 폴백]    ──► 금칙어 제거, 채널 글자 수 제한, YouTube 검색 링크 생성, 예외 폴백
-```
+
 2.1 1단계: 이미지 전처리 및 VLM 시각 무드 분석
 전처리 (`preprocess_image`): 입력 이미지를 RGB 포맷으로 변환하고 최대 해상도(`1024px`)로 리사이징한 뒤 JPEG Base64 문자열로 인코딩하여 API 전송 효율을 높입니다.
 VLM 분석 (`analyze_image_mood`): `qwen3-vl-32b-instruct` 모델을 호출하여 사진의 분위기 키워드(3~5개), 공간/피사체(`setting`), 조명과 시간대(`lighting_and_time`), 정서 밝기(`target_valence`, $0.0 \sim 1.0$), 에너지(`target_energy`, $0.0 \sim 1.0$)를 추출합니다.
@@ -58,7 +58,7 @@ pip install openai pillow pydantic
 ```powershell
 # Windows PowerShell 기준
 $env:DASHSCOPE_API_KEY="발급받은_API_키"
-```
+
 3.3 노트북 실행
 `moodsnap.ipynb` 파일을 Jupyter Notebook, VS Code 또는 Google Colab에서 엽니다.
 1번 셀(설정)부터 4번 셀(테스트 실행)까지 순서대로 실행합니다.
